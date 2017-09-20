@@ -11,19 +11,17 @@ I will suggest to follow this wiki and read related source code. Some of the asp
 Category
 目录
 
-1. begin - quick start with several simple examples 
-code: qfjtutorial.begin.*
+1. begin - quick start with several simple examples. It is straight forward with the example: qfjtutorial.begin.*
 初级
-提供几个简单的例子
-源代码见qfjtutorial.begin.*
+提供几个简单的例子.见代码即可: qfjtutorial.begin.*
 
 2. intermediate - aspects of QuickFixJ
-e.g. Logging, Storage.
+e.g. Logging, Storage, Compile dictionary to java file, Session time configuration
 This is a supplement of QuickFixJ official manual, from pragmatic view.
-中级 - QuickFixJ的各个方面介绍
-作为QuickFixJ官方文档的补充，都是很多从实践出发。
+中级 - QuickFixJ的各个方面介绍， 如Log, 存储消息，翻译dictionary为java代码，Session时间配置
+作为QuickFixJ官方文档的补充，都是从实践出发。
 
-3. advances - pattern of real life product
-e.g. HA, Security
+3. advanced - pattern of real life product
+e.g. HA, Security, Session time customization
 高级 - 实际产品开发中模式使用
-例如：高可用性, 安全
+例如：高可用性, 安全, 定制Session时间
