@@ -22,6 +22,6 @@ This is a supplement of QuickFixJ official manual, from pragmatic view.
 作为QuickFixJ官方文档的补充，都是从实践出发。
 
 3. advanced - pattern of real life product
-e.g. HA, Security, Session time customization
+e.g. HA, Security, Performance, Session time customization
 高级 - 实际产品开发中模式使用
-例如：高可用性, 安全, 定制Session时间
+例如：高可用性, 安全, 性能，定制Session时间
