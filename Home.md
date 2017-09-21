@@ -3,6 +3,9 @@ Welcome to the QuickFixJTutorial wiki!
 # Goal：As a tutorial for new starter on QuickFixJ
 目标：为QuickFixJ初学者提供帮助
 
+I hope you will read this wiki and the official guid: http://www.quickfixj.org/quickfixj/usermanual/1.6.4/ together.
+我希望你能够与官方文档一起阅读本wiki。
+
 # How to read
 I will suggest to follow this wiki and read related source code. Some of the aspects are described as an article.
 如何使用
