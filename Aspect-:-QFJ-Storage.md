@@ -35,7 +35,7 @@ Just new a java reference. It will load the configurations. So, you need be fami
 Related parameters
 PersistMessages	If set to N, no messages will be persisted. This will force QFJ to always send GapFills instead of resending messages. Use this if you know you never want to resend a message. Useful for market data streams.	Y
 N	Y
-Pasted from: http://www.quickfixj.org/quickfixj/usermanual/1.5.0/usage/configuration.html
+Pasted from: http://www.quickfixj.org/quickfixj/usermanual/1.6.4/usage/configuration.html
 
 
 FileStoreFactory - saved in file
@@ -45,4 +45,4 @@ FileStoreMaxCachedMsgs	Maximum number of message index entries to cache in memor
 
 
 Reference
-http://www.quickfixj.org/quickfixj/usermanual/1.5.0/usage/configuration.html
+http://www.quickfixj.org/quickfixj/usermanual/1.6.4/usage/configuration.html
