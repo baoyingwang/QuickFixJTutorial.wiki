@@ -46,7 +46,13 @@ note: you have to define the sequence number reset strategy based on business re
 
 # How to share the messages in a shared storage
 
-By shared disk, e.g SAN
+Shared disk(e.g. NAS, SAN, DAS), or database(via JDBC) can be used. 
+In additionary setup related storate(as described in below sections),  you have to set RefreshMessageStoreAtLogon=Y. It will promise to refresh the state from the storage when a client logon. For this parameter, please see 
+http://www.quickfixj.org/quickfixj/usermanual/1.6.4/usage/acceptor_failover.html
+
+
+## By shared disk, e.g. NAS, SAN, DAS. 
+It introduces complexity, too. And looks like it is more expensive than a open source database server, e.g. mysql or postgres. 
 During failover, 
 - stop the failure node, 
 - standby node mount the disk
@@ -55,7 +61,7 @@ During failover,
 Here is the QFJ configuration path
 FileStorePath=./fileStore/FirstQFJServer 
  
-By database-jdbc
+## By database-jdbc
 follow the [QFJ Storage - JDBC as message store] to setup JDBC store factory in source code, and related database.
 
 
@@ -68,7 +74,8 @@ But looks like many configuration is required on it. You need a linux operation 
 
 2. for FIX Acceptor, F5 or other similar things to distribute the TCP connection request
 
-
+3. develop your own HA solution, 
+- refer how Hadoop Namenode HA via ZooKeeper - https://docs.hortonworks.com/HDPDocuments/HDP2/HDP-2.3.2/bk_hadoop-ha/content/ch_HA-NameNode.html
 
 
 
