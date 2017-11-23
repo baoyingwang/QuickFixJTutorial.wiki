@@ -5,6 +5,7 @@ For the storing,QFJ will store outgoing message to some place. For FIX session, 
 note: Storage is a different aspect with Logging.  Storage is the storing of the outbound sequence numbers, and outbound messages. 
 note: only outbound messages are stored.The outbound messages are used on sequence gap, if peer request resend(note: admin meesages will be skipped). From the source code, you can find that the MessageStore::set(int sequence, String message) is only invoked while sending. The JdbcLogOutgoingTable is for QFJ Logging, rather than Storage.
 
+# TODO - a specific page for JDBC Storage
 
 # Where
 Controlled by StoreFactory + related configuration properties. StoreFactory is required when you setup QFJ Initiator and Acceptor.
