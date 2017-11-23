@@ -1,10 +1,9 @@
-https://github.com/baoyingwang/QuickFixJTutorial/wiki/Intermediate---05_QFJ-Logging
-
-
 # Introduction
 During QFJ run, it will print many logs.
 
-note: Storage is a different aspect with Logging.  Storage is the storing of the inbound/outbound sequence numbers, and inbound(? looks like only outbound)/outbound messages. The outbound messages are used on sequence gap, if peer request resend(note: admin meesages will be skipped).
+note: Storage is a different aspect with Logging.  Storage is the storing of the outbound sequence numbers, and outbound messages. The outbound messages are used on sequence gap, if peer request resend(note: admin meesages will be skipped).
+
+
 
 # What are logged
 
@@ -23,6 +22,8 @@ Generally, I prefer SL4JLogFactory, especailly your application use SL4J too.
 It is not complex to define your own LogFactory. Just refer the exists factories implemntation.
 
 # Log Factory List
+
+Provide some detail of severl Log Factory. I don't think JDBCLogFactory is useful in any scenario. If you hope to log to another box, Log4J support that.
 
 ## SL4JLogFactory - I prefer SL4JLogFactory, especailly your application use SL4J too.
 Recommended, since it support rolling over natively by configuration(e.g. via log4j2.xml) http://quickfix-j.364392.n2.nabble.com/rolling-log-files-td7579313.html
@@ -68,7 +69,6 @@ If you hope to switch off the msg incoming/outgoing(why?), you can change the pr
 
 ## ScreenLogFactory - log on screen/console
 If you just prepare a simple demo, you can just use ScreenLogFactory. It is straightforward.
-
 | attribute | description | value | default | 
 |---|---|---|---|
 |ScreenLogEvents|Log events to screen.|Y/N|Y|
@@ -79,7 +79,6 @@ If you just prepare a simple demo, you can just use ScreenLogFactory. It is stra
 
 ## FileLogFactory - log to a file - not recommended. It does not support rolling over(until 1.6.0 at least)
 It is straght forward to understand the attribute.
-
 | attribute | description | value | default | 
 |---|---|---|---|
 |FileLogPath|	Directory to store logs. Only used with FileLogFactory.|	valid directory for storing files, must have write access	 ||
