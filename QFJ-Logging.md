@@ -80,6 +80,7 @@ If you just prepare a simple demo, you can just use ScreenLogFactory. It is stra
 
 ## FileLogFactory - log to a file - not recommended. It does not support rolling over(until 1.6.0 at least)
 It is straght forward to understand the attribute.
+
 | attribute | description | value | default | 
 |---|---|---|---|
 |FileLogPath|	Directory to store logs. Only used with FileLogFactory.|	valid directory for storing files, must have write access	 ||
