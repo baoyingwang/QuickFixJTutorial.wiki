@@ -1,11 +1,18 @@
 
-0. Session.send
+0. Session.send sequence. It will help us to understand related parameters
 ```
-send(String msg){
-  log the string
-  responder.send(msg){
-     syn or asyn write(default)
-  }
+sendRaw(Message msg, num(always 0)){
+
+    increase seq and set it to msg    
+    
+    send(String msgStr){
+      log msgStr
+      responder.send(msgStr){
+         netty write(SocketSynchronousWrites=N-default or Y)
+      }
+    }
+    
+    persist the msgStr (PersistMessages=Y-default or N)
 }
 
 ```
