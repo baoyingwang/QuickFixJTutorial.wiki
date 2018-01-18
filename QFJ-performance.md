@@ -1,11 +1,13 @@
 
 0. Session.send
+```
 send(String msg)
 1. log the string
 2. responder.send(msg){
     syn or asyn write(default)
 }
 3. 
+```
 
 1. Max 4000 order per second via FIX, based on the test result of https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.1
 note: if PersistMessages=N, better performance can be got. 
