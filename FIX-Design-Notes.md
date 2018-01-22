@@ -10,3 +10,9 @@ option2 - Same process with FIX engine, but better code structure.
 Normally, better performance for option2.
 
 3. High performance FIX
+what's your expected performance?
+Many FIX engines claimed high performance, e.g. http://www.coralblocks.com/index.php/category/coralfix/, http://chronicle.software/products/chronicle-fix/. They are not free.
+
+Consider QFJ, if you expect mili-second level latency, and <3000order/second thoughput.
+
+
