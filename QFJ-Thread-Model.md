@@ -10,7 +10,7 @@ send: client pub thread(build message, and invoke session.send) -> mina IO handl
 
 # send code skeleton, which will help us to understand the send threads
 ```
-sendRaw(Message msg, num(always 0)){
+Session::sendRaw(Message msg, num(always 0)){
 
     increase seq and set it to msg    
     
