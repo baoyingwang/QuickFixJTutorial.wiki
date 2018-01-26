@@ -47,20 +47,16 @@ You can setup below categories separately, or leave it with default(ROOT)
 * quickfixj.event
 - note: they are printed at INFO level(some events are ERROR). If you hope to skip such logging, you have setup these category with warn+
 
-see log4j2 (DON'T do below, since it will skip the messages logging, especially events. Just for reference here)
+Skip the incoming/outgoing message logging, by setup them as warn. Just for reference here.
+see log4j2 
 ```
     <Loggers>
         <Logger name="quickfixj.msg.incoming" level="warn"/> 
         <Logger name="quickfixj.msg.outgoing" level="warn"/>
-        <Logger name="quickfixj.event" level="warn"/>
 ```
 
 see log4j(1.0)
 ```
-  <category name="quickfixj.event">
-    <priority value="info"/>
-    <!-- <appender-ref ref="A1"/> use another appender if required -->
-  </category>
   <category name="quickfixj.msg.incoming">
     <priority value="info"/>
   </category>  
@@ -70,6 +66,8 @@ see log4j(1.0)
 ``` 
 
 https://www.quickfixj.org/usermanual/1.6.4//usage/configuration.html
+https://logging.apache.org/log4j/2.x/manual/migration.html
+
 
 3. setup SLFJLogFactory, during Initiator and Acceptor
 
