@@ -39,13 +39,24 @@ log4j-api-2.6.2.jar
 log4j-sl4j-impl-2.6.2.jar
 slf4j-api-1.6.4jar
 
-2. setup related log4j2.xml
-see log4j2 manual
+2. setup related log4j configuration file
+
+You can setup below categories separately, or leave it with default(ROOT)
+* quickfixj.msg.incoming
+* quickfixj.msg.outgoing
+* quickfixj.event
+- note: they are printed at INFO level(some events are ERROR). If you hope to skip such logging, you have setup these category with warn+
+
+see log4j2 (DON'T do below, since it will skip the messages logging, especially events. Just for reference here)
 ```
-  <!-- 
-    SL4J category list - see https://www.quickfixj.org/usermanual/1.6.4//usage/configuration.html
-    In source code,  all are printed as info level, except error event(error level). 
-  -->
+    <Loggers>
+        <Logger name="quickfixj.msg.incoming" level="warn"/> 
+        <Logger name="quickfixj.msg.outgoing" level="warn"/>
+        <Logger name="quickfixj.event" level="warn"/>
+```
+
+see log4j(1.0)
+```
   <category name="quickfixj.event">
     <priority value="info"/>
     <!-- <appender-ref ref="A1"/> use another appender if required -->
@@ -57,6 +68,8 @@ see log4j2 manual
     <priority value="info"/>
   </category>   
 ``` 
+
+https://www.quickfixj.org/usermanual/1.6.4//usage/configuration.html
 
 3. setup SLFJLogFactory, during Initiator and Acceptor
 
