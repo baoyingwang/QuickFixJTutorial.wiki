@@ -46,6 +46,7 @@ You can setup below categories separately, or leave it with default(ROOT)
 * quickfixj.msg.outgoing
 * quickfixj.event
 - note: they are printed at INFO level(some events are ERROR). If you hope to skip such logging, you have setup these category with warn+
+- the name of quickfixj.msg.incoming/quickfixj.msg.outgoing  can be changed to other values, by change configuration "SLF4JLogIncomingMessageCategory", and "SLF4JLogOutgoingMessageCategory"
 
 Skip the incoming/outgoing message logging, by setup them as warn. Just for reference here.
 see log4j2 
