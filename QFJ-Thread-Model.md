@@ -17,8 +17,7 @@ It is decided by which class is used for your Initiator/Acceptor.
 |Initiator|ThreadedSocketInitiator|SocketInitiator|
 
 * Thread per session: Accepts connections and uses a separate thread per session to process messages.If you print thread name in Application callback, you will find the dff names for diff sessions.	
-
-* Single Thread for all sessions: a single thread to process messages for all. If you print thread name in Application callback, you will find the same name for diff sessions.
+* Single Thread for all sessions: a single thread to process messages for all. If you print thread name in Application callback, you will find the same name for diff sessions.
 
 
 # send code skeleton, which will help us to understand the send threads
