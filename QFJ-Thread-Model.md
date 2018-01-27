@@ -7,6 +7,10 @@ recv : network -> mina IO handler threads -> QFJ Message dispatcher thread -> th
 
 send: client pub thread(build message, and invoke session.send) -> mina IO handler thread (if block sending is configured, send within client pub thread)
 
+| network | QFJ | Client Application |
+|--|--|--|
+|NioSocketAcceptor-1
+
 # recv threads in detail
 As mentioned in brief, the most important thread setup for recv is how many threads for the session.
 It is decided by which class is used for your Initiator/Acceptor.
