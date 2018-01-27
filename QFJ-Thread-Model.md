@@ -9,7 +9,7 @@ MORE DETAIL TO BE ADDED
 
 ![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/QuickFixJTutorial/attachments/QFJ%20Thread%20Model.png)
 
-# recv threads in detail
+# dispatcher threads for recv in detail
 As mentioned in brief, the most important thread setup for recv is how many threads for the session.
 It is decided by which class is used for your Initiator/Acceptor.
 
