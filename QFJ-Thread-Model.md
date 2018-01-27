@@ -7,7 +7,7 @@ recv : network -> mina IO handler threads -> QFJ Message dispatcher thread -> th
 
 send: client pub thread(build message, and invoke session.send) -> mina IO handler thread (if block sending is configured, send within client pub thread)
 
-![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/QuickFixJTutorial/attachments/QFJ Thread Model.png)
+![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/QuickFixJTutorial/attachments/QFJ%20Thread%20Model.png)
 
 # recv threads in detail
 As mentioned in brief, the most important thread setup for recv is how many threads for the session.
