@@ -3,9 +3,9 @@ MORE DETAIL TO BE ADDED
 
 
 # send and recv threads in brief
-recv : network -> mina IO handler threads -> QFJ Message dispatcher thread -> thread(s) for each session processing(Application Callback -  single thread for all connections or each thread has its own thread)
+* recv : network -> mina IO handler threads -> QFJ Message dispatcher thread - single thread for all session, or separate thread for each session.
+* send: client pub thread(build message, and invoke session.send) -> mina IO handler thread (if block sending is configured, send within client pub thread) (note: refer below - send code skeleton )
 
-send: client pub thread(build message, and invoke session.send) -> mina IO handler thread (if block sending is configured, send within client pub thread)
 
 ![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/QuickFixJTutorial/attachments/QFJ%20Thread%20Model.png)
 
