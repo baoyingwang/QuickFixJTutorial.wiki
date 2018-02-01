@@ -48,3 +48,19 @@ public static void main(String[] args) throws Exception{
     System.out.println(qfjMsg.toString());
 }
 ```
+
+# the direction location could be classpath, or filesystem path
+e.g.
+AppDataDictionary=dictionary/FIX50SP1.xml 
+The source code will try to search on different type(location, classloader, url, etc).
+Soure code:
+```
+    private void DataDictionary:read(String location) throws ConfigError {
+        final InputStream inputStream = FileUtil.open(getClass(), location, URL, FILESYSTEM,
+                CONTEXT_RESOURCE, CLASSLOADER_RESOURCE);  
+
+   public static InputStream FileUtil::open  (Class<?> clazz, String name, Location... locations)
+```
+
+# how to close a session ( by session.disconnect)
+Session.disconnect(reason:String, logError:boolean)
