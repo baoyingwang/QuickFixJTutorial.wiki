@@ -81,7 +81,7 @@ Product: CameronFIX by Itiviti https://www.itiviti.com/products-services/product
 	f. Others?
 see https://github.com/baoyingwang/QuickFixJTutorial/wiki
 
-## Example: How Yoyo setup APA GW Simulator
+## Example: see the source code
 
 # Reference
 
