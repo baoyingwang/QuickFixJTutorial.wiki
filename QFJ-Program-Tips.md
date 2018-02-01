@@ -1,5 +1,5 @@
 
-* defensive - always set ValidateFieldsOutOfOrder and ValidateUnorderedGroupFields to N
+# be defensive - always set ValidateFieldsOutOfOrder and ValidateUnorderedGroupFields to N
 Hard to promise the order because it will make enhancement very difficult. Set it to N will protect yourself
 
 ValidateFieldsOutOfOrder
@@ -12,7 +12,8 @@ Session validation setting for enabling whether field ordering is * validated. V
 see: https://www.quickfixj.org/usermanual/1.6.4//usage/configuration.html
 
 
-* defensive - always check isSetField whether before get value from a field
+
+# be defensive - always check isSetField whether before get value from a field
 Otherwise, the method will throw FieldNotFound exception on empty value.
 For some optional fields, it is possible that the field is NOT provided. You cannot use the common way - get value and check null/empty. I think this is a bad QFJ design.
 
@@ -35,3 +36,15 @@ class QFJFieldGetter{
 note: for the fields that you 100% confident with value, you can get directly. 
 note: you should always catch exception while processing a message. If there is any problem on current message processing, you could skip it and process next.
 
+# how to parse a String into Message (not request to tell SessionID)
+You need it only for test.
+```
+public static void main(String[] args) throws Exception{
+    MessageFactory messageFactory = new DefaultMessageFactory();
+    DataDictionary dataDictionary = new DataDictionary("FIX50SP1.xml");
+    String messageString = "8=FIXT.1.1%9=215%35=8%34=2%49=BaoyingMatchingCompID%52=20171229-02:54:07.319%56=BACKGROUND_FIX1514516040861_0%11=BACKGROUND_FIX1514516040861_01514516047312_1%14=0%17=2437234712035%37=1514515971769_42%39=0%54=2%55=USDJPY%150=0%151=2%10=075%";
+    messageString = messageString.replace('%', (char)0x01);
+    Message qfjMsg = quickfix.MessageUtils.parse(messageFactory,dataDictionary,messageString );
+    System.out.println(qfjMsg.toString());
+}
+```
