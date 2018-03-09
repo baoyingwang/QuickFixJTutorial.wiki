@@ -39,14 +39,32 @@ note: you should always catch exception while processing a message. If there is 
 # how to parse a String into Message (not request to tell SessionID)
 You need it only for test.
 ```
-public static void main(String[] args) throws Exception{
-    MessageFactory messageFactory = new DefaultMessageFactory();
-    DataDictionary dataDictionary = new DataDictionary("FIX50SP1.xml");
-    String messageString = "8=FIXT.1.1%9=215%35=8%34=2%49=BaoyingMatchingCompID%52=20171229-02:54:07.319%56=BACKGROUND_FIX1514516040861_0%11=BACKGROUND_FIX1514516040861_01514516047312_1%14=0%17=2437234712035%37=1514515971769_42%39=0%54=2%55=USDJPY%150=0%151=2%10=075%";
-    messageString = messageString.replace('%', (char)0x01);
-    Message qfjMsg = quickfix.MessageUtils.parse(messageFactory,dataDictionary,messageString );
-    System.out.println(qfjMsg.toString());
+
+import quickfix.DataDictionary;
+import quickfix.DefaultMessageFactory;
+import quickfix.Message;
+import quickfix.MessageFactory;
+
+public class StringMessageParseExample {
+
+    public static void main(String[] args) throws Exception{
+        MessageFactory messageFactory = new DefaultMessageFactory();
+        DataDictionary dataDictionary = new DataDictionary("FIX50SP1.xml");        
+        dataDictionary.setCheckUnorderedGroupFields(false);
+        dataDictionary.setCheckFieldsOutOfOrder(false);
+
+
+        String messageString = "8=FIXT.1.1%9=215%35=8%34=2%49=BaoyingMatchingCompID%52=20171229-02:54:07.319%56=BACKGROUND_FIX1514516040861_0%11=BACKGROUND_FIX1514516040861_01514516047312_1%14=0%17=2437234712035%37=1514515971769_42%39=0%54=2%55=USDJPY%150=0%151=2%10=075%";
+        messageString = messageString.replace('%', (char)0x01);
+        Message qfjMsg = quickfix.MessageUtils.parse(messageFactory,dataDictionary,messageString );
+
+        dataDictionary.validate(qfjMsg);
+
+        System.out.println(qfjMsg.toString());
+    }
 }
+
+
 ```
 
 # the direction location could be classpath, or filesystem path
